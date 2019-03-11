@@ -83,7 +83,8 @@ iterator.next();       // { value: undefined, done: true }
 
 `fromfrom` uses the iteration protocols to iterate through the input data. All transformations create a new iterable that when iterated reads from the previous iterable, applies the transformation and then provides the output data. `fromfrom` works with any input data that implements the iterable protocol. From the built-in types for example `Array`, `Set` and `Map` implement the iteration protocols, but for example Objects do not. `fromfrom` provides its own iterable implementation for objects, so they can also be used as input data.
 
-Deferred execution and lazy evaluation
+## Deferred execution and lazy evaluation
+
 Pipelines created by `fromfrom` use deferred execution and lazy evaluation. Deferred execution means that the pipeline is not executed until there’s a call that forces the evaluation. Calls that produce a built-in JS type force the evaluation, such as `.toArray()`, `.some()` or `.first()`. Here’s an example that demonstrates that:
 
 ```ts
