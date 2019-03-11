@@ -35,7 +35,7 @@ const users = [
 
 from(users)
   .filter(user => user.active)
-  .pick(“id”, “name”, “score”)
+  .pick("id", "name", "score")
   .sortByDescending(user => user.score)
   .take(10)
   .toArray();
