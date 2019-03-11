@@ -1,4 +1,4 @@
-I’m announcing a new library called `fromfrom`. In short, it’s a library to transform data from one format to another. Read on to learn more.
+I’m announcing a new library called `fromfrom`. In short, it’s a library to transform data from one format to another. Watch [this video](https://www.youtube.com/watch?v=zgoXtlvrHME) or read on to learn more!
 
 ## Motivation
 
