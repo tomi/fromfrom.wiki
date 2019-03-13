@@ -41,7 +41,7 @@ from(users)
   .toArray();
 ```
 
-As you can probably guess, the name of the library comes from its API, which is basically a single function `from`. `from` takes a single parameter, the data you want to transform and wraps it to an “Enumerable”. Now you can apply and chain all types of different transformations to the data until you want to convert it back to for example an array. To see the full list of available transformation, see the [API documentation](https://tomi.github.io/fromfrom/api/classes/enumerable.html).
+As you can probably guess, the name of the library comes from its API, which is basically a single function `from`. `from` takes a single parameter, the data you want to transform and wraps it to a `Sequence`. Now you can apply and chain all types of different transformations to the data until you want to convert it back to for example an array. To see the full list of available transformation, see the [API documentation](https://tomi.github.io/fromfrom/api/classes/sequence.html).
 
 ## How does it work
 
