@@ -1,4 +1,38 @@
-I’m announcing a new library called `fromfrom`. In short, it’s a library to transform data from one format to another. Watch [this video](https://www.youtube.com/watch?v=zgoXtlvrHME) (**NOTE**: the video has been recorded before I decided a name for the library) or read on to learn more!
+I’m announcing a new library called `fromfrom`. Watch [this video](https://www.youtube.com/watch?v=zgoXtlvrHME) (**NOTE**: the video has been recorded before I decided a name for the library) or read on to learn more!
+
+## What is it
+
+`fromfrom` is a library to transform sequences of data from one format to another. Here’s a simple example of how it works.
+
+```ts
+import { from } from "fromfrom";
+
+const users = [
+  { id: 1, name: "John", age: 31, score: 2244, active: true },
+  { id: 2, name: "Jane", age: 32, score: 2492, active: false },
+  { id: 3, name: "Luke", age: 33, score: 2500, active: false },
+  …
+  { id: 1000, name: "Mary", age: 34, score. 2290, active: true },
+];
+
+from(users)
+  .filter(user => user.active)
+  .pick("id", "name", "score")
+  .sortByDescending(user => user.score)
+  .take(5)
+  .toArray();
+
+// End result:
+// [
+//   { id: 214, name: "May",   age: 23, score: 5622, active: true },
+//   { id: 353, name: "Peter", age: 54, score: 5212, active: true },
+//   { id: 32,  name: "Macy",  age: 18, score: 5112, active: true },
+//   { id: 972, name: "Laura", age: 21, score: 5023, active: true },
+//   { id: 429, name: "Bob",   age: 30, score: 4900, active: true }
+// ]
+```
+
+As you can probably guess, the name of the library comes from its API, which is basically a single function `from`. `from` takes a single parameter, the data you want to transform and wraps it to a `Sequence`. Now you can apply and chain all types of different transformations to the data until you want to convert it back to for example an array. To see the full list of available transformation, see the [API documentation](https://tomi.github.io/fromfrom/api/classes/sequence.html).
 
 ## Motivation
 
@@ -19,29 +53,6 @@ Having been accustomed to the powerful LINQ expressions in .NET, I wanted to hav
 * Type safe: Written in TypeScript and has type definitions included
 * Comprehensive: Support all native JS collections
 * Fast: Use lazy evaluation and pipelining
-
-The outcome is `fromfrom`, a library to transform sequences of data from one format to another. To see how it works, here’s a simple example.
-
-```ts
-import { from } from "fromfrom";
-
-const users = [
-  { id: 1, name: "John", age: 31, score: 2244, active: true },
-  { id: 2, name: "Jane", age: 32, score: 2492, active: false },
-  { id: 3, name: "Luke", age: 33, score: 2500, active: false },
-  …
-  { id: 1000, name: "Mary", age: 34, score. 2290, active: true },
-];
-
-from(users)
-  .filter(user => user.active)
-  .pick("id", "name", "score")
-  .sortByDescending(user => user.score)
-  .take(10)
-  .toArray();
-```
-
-As you can probably guess, the name of the library comes from its API, which is basically a single function `from`. `from` takes a single parameter, the data you want to transform and wraps it to a `Sequence`. Now you can apply and chain all types of different transformations to the data until you want to convert it back to for example an array. To see the full list of available transformation, see the [API documentation](https://tomi.github.io/fromfrom/api/classes/sequence.html).
 
 ## How does it work
 
