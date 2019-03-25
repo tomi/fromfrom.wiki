@@ -12,7 +12,7 @@ const users = [
   { id: 2, name: "Jane", age: 32, score: 2492, active: false },
   { id: 3, name: "Luke", age: 33, score: 2500, active: false },
   …
-  { id: 1000, name: "Mary", age: 34, score. 2290, active: true },
+  { id: 1000, name: "Mary", age: 34, score: 2290, active: true },
 ];
 
 from(users)
@@ -24,11 +24,11 @@ from(users)
 
 // End result:
 // [
-//   { id: 214, name: "May",   age: 23, score: 5622, active: true },
-//   { id: 353, name: "Peter", age: 54, score: 5212, active: true },
-//   { id: 32,  name: "Macy",  age: 18, score: 5112, active: true },
-//   { id: 972, name: "Laura", age: 21, score: 5023, active: true },
-//   { id: 429, name: "Bob",   age: 30, score: 4900, active: true }
+//   { id: 214, name: "May",   score: 5622 },
+//   { id: 353, name: "Peter", score: 5212 },
+//   { id: 32,  name: "Macy",  score: 5112 },
+//   { id: 972, name: "Laura", score: 5023 },
+//   { id: 429, name: "Bob",   score: 4900 }
 // ]
 ```
 
